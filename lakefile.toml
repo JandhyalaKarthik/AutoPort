@@ -1,0 +1,9 @@
+name = "autoport-phase0-i"
+version = "1.4.2"
+
+[[lean_lib]]
+name = "AutoPort"
+
+[[lean_exe]]
+name = "plancheck"
+root = "Main"

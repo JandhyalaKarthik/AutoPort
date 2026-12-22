@@ -1,0 +1,59 @@
+{
+  "schema_version": "autoport-plan/v1",
+  "plan_id": "invalid-budget-001",
+  "route": "B",
+  "source": {
+    "format": "fixture-dense-v1",
+    "revision": "fixture",
+    "file_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "file_size_bytes": 128
+  },
+  "target": {
+    "runtime": "mlx-fixture",
+    "version": "0.0.0-fixture",
+    "platform": "plan-only"
+  },
+  "source_tensors": [
+    {
+      "name": "x",
+      "storage_kind": "dense",
+      "shape": [
+        4
+      ],
+      "element_bytes": 4,
+      "offset_bytes": 0,
+      "byte_length": 16,
+      "file_size_bytes": 128
+    }
+  ],
+  "target_tensors": [
+    {
+      "name": "y",
+      "storage_kind": "dense",
+      "shape": [
+        4
+      ],
+      "element_bytes": 4,
+      "offset_bytes": 0,
+      "byte_length": 16,
+      "file_size_bytes": 128
+    }
+  ],
+  "mappings": [
+    {
+      "source_name": "x",
+      "target_name": "y",
+      "disposition": "COPY",
+      "reason": ""
+    }
+  ],
+  "required_target_names": [
+    "y"
+  ],
+  "resources": {
+    "input_bytes": 128,
+    "staging_bytes": 80,
+    "output_bytes": 128,
+    "budget_bytes": 300
+  }
+}

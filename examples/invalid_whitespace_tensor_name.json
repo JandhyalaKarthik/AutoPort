@@ -1,0 +1,90 @@
+{
+  "schema_version": "autoport-plan/v1",
+  "plan_id": "dense-fixture-001",
+  "route": "B",
+  "source": {
+    "format": "fixture-dense-v1",
+    "revision": "sha256-fixture-source",
+    "file_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "file_size_bytes": 4096
+  },
+  "target": {
+    "runtime": "mlx-fixture",
+    "version": "0.0.0-fixture",
+    "platform": "plan-only"
+  },
+  "source_tensors": [
+    {
+      "name": " layer.0.weight",
+      "storage_kind": "dense",
+      "shape": [
+        4,
+        4
+      ],
+      "element_bytes": 2,
+      "offset_bytes": 0,
+      "byte_length": 32,
+      "file_size_bytes": 4096
+    },
+    {
+      "name": "layer.0.bias",
+      "storage_kind": "dense",
+      "shape": [
+        4
+      ],
+      "element_bytes": 2,
+      "offset_bytes": 64,
+      "byte_length": 8,
+      "file_size_bytes": 4096
+    }
+  ],
+  "target_tensors": [
+    {
+      "name": "blocks.0.linear.weight",
+      "storage_kind": "dense",
+      "shape": [
+        4,
+        4
+      ],
+      "element_bytes": 2,
+      "offset_bytes": 0,
+      "byte_length": 32,
+      "file_size_bytes": 4096
+    },
+    {
+      "name": "blocks.0.linear.bias",
+      "storage_kind": "dense",
+      "shape": [
+        4
+      ],
+      "element_bytes": 2,
+      "offset_bytes": 64,
+      "byte_length": 8,
+      "file_size_bytes": 4096
+    }
+  ],
+  "mappings": [
+    {
+      "source_name": "layer.0.weight",
+      "target_name": "blocks.0.linear.weight",
+      "disposition": "COPY",
+      "reason": ""
+    },
+    {
+      "source_name": "layer.0.bias",
+      "target_name": "blocks.0.linear.bias",
+      "disposition": "TRANSFORM",
+      "reason": "Name mapping only; tensor values unchanged in this fixture."
+    }
+  ],
+  "required_target_names": [
+    "blocks.0.linear.weight",
+    "blocks.0.linear.bias"
+  ],
+  "resources": {
+    "input_bytes": 4096,
+    "staging_bytes": 1024,
+    "output_bytes": 4096,
+    "budget_bytes": 16384
+  }
+}

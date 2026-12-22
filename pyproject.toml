@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "autoport-phase0-i"
+version = "1.4.2"
+description = "AutoPort deterministic migration-plan validation and formal arithmetic checks"
+requires-python = ">=3.12,<3.13"
+
+[project.optional-dependencies]
+dev = [
+  "pytest==8.4.2",
+  "jsonschema==4.26.0",
+  "z3-solver==5.5.0.0",
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

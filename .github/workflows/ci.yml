@@ -1,0 +1,73 @@
+name: phase0-i
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  python-and-z3:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.8'
+          cache: pip
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m pip install -e .
+      - run: pytest -q
+      - run: python -m autoport.cli verify --plan examples/valid_plan.json --out artifacts/valid_plan_evidence.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: autoport-python-z3-evidence
+          path: artifacts/
+      - name: Confirm negative fixtures fail closed
+        shell: bash
+        run: |
+          set +e
+          python -m autoport.cli validate --plan examples/invalid_mapping.json
+          mapping_status=$?
+          python -m autoport.cli validate --plan examples/invalid_resource_budget.json
+          budget_status=$?
+          set -e
+          test "$mapping_status" -ne 0
+          test "$budget_status" -ne 0
+
+  lean:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean4-action@v1
+        with:
+          lean-version: leanprover/lean4:v4.37.1
+      - run: lake build
+      - run: lake exe plancheck examples/valid_plan.json
+      - name: Confirm invalid mapping is rejected
+        shell: bash
+        run: |
+          set +e
+          lake exe plancheck examples/invalid_mapping.json
+          status=$?
+          set -e
+          test "$status" -ne 0
+
+  cross-runtime-agreement:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.8'
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m pip install -e .
+      - uses: leanprover/lean4-action@v1
+        with:
+          lean-version: leanprover/lean4:v4.37.1
+      - run: lake build
+      - run: python scripts/cross_runtime_check.py --out artifacts/cross_runtime.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: autoport-cross-runtime-evidence
+          path: artifacts/cross_runtime.json
